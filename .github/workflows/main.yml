@@ -30,10 +30,10 @@ jobs:
 
       - name: Install system dependencies for Buildozer
         run: |
-          sudo apt-get update
-          sudo apt-get install -y \
+          sudo apt-get update -y
+          sudo apt-get install -y --no-install-recommends \
             git zip unzip openjdk-17-jdk autoconf libtool pkg-config \
-            zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 \
+            zlib1g-dev libncurses5-dev libncursesw5-dev \
             cmake libffi-dev libssl-dev python3-setuptools
 
       - name: Install Buildozer and Cython
@@ -50,4 +50,3 @@ jobs:
         with:
           name: safechat-debug-apk
           path: bin/*.apk
-
