@@ -24,9 +24,9 @@ jobs:
           path: |
             ~/.buildozer
             ~/.gradle
-          key: buildozer-${{ runner.os }}-${{ hashFiles('buildozer.spec') }}
+          key: buildozer-sdk33-${{ runner.os }}-${{ hashFiles('buildozer.spec') }}
           restore-keys: |
-            buildozer-${{ runner.os }}-
+            buildozer-sdk33-${{ runner.os }}-
 
       - name: Install system dependencies for Buildozer
         run: |
@@ -38,15 +38,29 @@ jobs:
 
       - name: Install Buildozer and Cython
         run: |
-          python -m pip install --upgrade pip wheel setuptools
-          pip install --upgrade buildozer cython==0.29.36
+          python -m pip install --upgrade pip wheel
+          pip install "setuptools<71" buildozer "cython<3.0"
+
+      - name: Prepare Android SDK build-tools (aidl)
+        run: |
+          mkdir -p ~/.buildozer/android/platform/android-sdk
+          yes | buildozer android debug --profile=prepare 2>/dev/null || true
+          SDKMANAGER=$(find ~/.buildozer -name "sdkmanager" -type f 2>/dev/null | head -n 1)
+          if [ -n "$SDKMANAGER" ]; then
+            yes | "$SDKMANAGER" --sdk_root="$HOME/.buildozer/android/platform/android-sdk" --licenses || true
+            yes | "$SDKMANAGER" --sdk_root="$HOME/.buildozer/android/platform/android-sdk" \
+              "platform-tools" "platforms;android-33" "build-tools;33.0.2" || true
+          fi
 
       - name: Build Android APK
+        env:
+          ANDROID_HOME: /home/runner/.buildozer/android/platform/android-sdk
         run: |
-          buildozer android debug
+          yes | buildozer android debug
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: safechat-debug-apk
           path: bin/*.apk
+
