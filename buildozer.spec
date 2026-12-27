@@ -23,7 +23,7 @@ version = 1.0.0
 
 # (list) Application requirements
 # comma separated e.g. requirements = sqlite3,kivy
-requirements = python3,kivy,fastapi,uvicorn,requests,urllib3,certifi,charset-normalizer,idna,sqlite3
+requirements = python3,kivy,requests,urllib3,certifi,charset-normalizer,idna,sqlite3
 
 # (str) Custom source folders for requirements
 # requirements.source.kivy = ../../kivy
@@ -41,21 +41,11 @@ orientation = portrait
 #services = NAME:ENTRYPOINT_TO_PY
 
 #
-# OSX Specific
-#
-
-#
 # Android specific
 #
 
 # (bool) Indicate if the application should be fullscreen or not
 fullscreen = 0
-
-# (string) Presplash background color (for android)
-#android.presplash_color = #FFFFFF
-
-# (string) Window background color (for android)
-#android.presplash_bgcolor = #FFFFFF
 
 # (list) Permissions
 android.permissions = INTERNET,ACCESS_NETWORK_STATE,WRITE_EXTERNAL_STORAGE,READ_EXTERNAL_STORAGE
@@ -66,33 +56,11 @@ android.api = 33
 # (int) Minimum API your APK will support.
 android.minapi = 21
 
-# (int) Android SDK version to use
-android.sdk = 33
-
 # (str) Android NDK version to use
 android.ndk = 25b
 
-# (str) Android build-tools version to use (prevents rc/missing aidl issues)
-android.build_tools_version = 33.0.2
-
 # (bool) Use --private data storage (True) or --dir public storage (False)
 android.private_storage = True
-
-# (str) Android entry point, default is ok for Kivy-based app
-#android.entrypoint = org.kivy.android.PythonActivity
-
-# (list) pattern to add as assets
-#android.add_assets =
-
-# (list) add custom jars to Android (path to jar files)
-#android.add_jars = foo.jar,bar.jar
-
-# (list) add objecs to Android (path to .so files)
-#android.add_libs_armeabi_v7a = libs/android/armeabi-v7a/*.so
-#android.add_libs_arm64_v8a = libs/android/arm64-v8a/*.so
-
-# (bool) Indicate whether the game should be resigned
-#android. resign_apk = False
 
 # (str) Python for android branch to use, defaults to master
 p4a.branch = master
@@ -105,22 +73,6 @@ android.archs = arm64-v8a, armeabi-v7a
 
 # (bool) enables Android auto backup feature (Android API >=23)
 android.allow_backup = True
-
-# (str) XML file for custom backup rules (see android.allow_backup)
-#android.backup_rules =
-
-# (str) If you need to force a particular Android ABI or API level,
-# please check the docs for more information.
-#android.gradle_dependencies =
-
-# (str) location for Android SDK (if set, overrides buildozer default)
-#android.sdk_path =
-
-# (str) location for Android NDK (if set, overrides buildozer default)
-#android.ndk_path =
-
-# (bool) copy libs to lib/armeabi or lib/arm64
-#android.copy_libs = 1
 
 # (str) The format used to package the app for release mode (aab or apk or aar)
 android.release_artifact = apk
@@ -141,4 +93,5 @@ warn_on_root = 1
 
 # (str) Path to build output (i.e. tmpdir) storage
 #bin_dir = ./bin
+
  
